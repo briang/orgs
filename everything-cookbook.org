@@ -9,6 +9,15 @@ ALGO   = ./algo-loops.pl quick ./perl-5.43.10.tar.gz ; beeper
 LINKS  = e ~/projects/www/links.html ; cp ~/projects/www/links.html /mnt/shared/
 REBOOT = sudo systemctl reboot -i
 TIME   = sudo systemctl restart systemd-timesyncd.service
+** Sourced or execed?
+From [[https://unix.stackexchange.com/questions/214079/differentiating-between-running-and-being-sourced-in-a-bash-shell-script][Stack exchange]]:
+
+#+begin_src bash
+function is_sourced {
+  [[ "${FUNCNAME[1]}" == "source" ]] && return 0
+  return 1
+}
+#+end_src
 * Emacs
 ** Compiling Emacs for Performance on Linux
 https://www.jamescherti.com/compiling-emacs/ see also [[https://www.reddit.com/r/emacs/comments/1ta1uqq/compiling_emacs_for_high_performance_on_linux_and/][discussion]] on reddit
